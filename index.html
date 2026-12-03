@@ -326,13 +326,31 @@
     <div class="contenedor">
 
       <!-- RESENAS:INICIO (lo escribe un programa; no editar a mano) -->
-      <div class="centrado aparece">
-        <span class="antetitulo">Reseñas</span>
-        <h2 class="titular-seccion">¿Hemos trabajado juntos?</h2>
-        <p class="entradilla">
-          Cuéntalo en Google. A nosotros nos ayuda a mejorar, y a otros negocios a decidirse.
-        </p>
-        <div class="resenas__pie"><a class="boton boton--principal" href="https://g.page/r/CQdsY7766B8LEBM/review" target="_blank" rel="noopener">Deja tu reseña</a></div>
+      <div class="resenas__cabeza aparece">
+        <div>
+          <span class="antetitulo">Reseñas</span>
+          <h2 class="titular-seccion">Lo que cuentan quienes ya han trabajado con nosotros.</h2>
+        </div>
+        <div class="resenas__flechas" hidden>
+          <button class="resenas__flecha" type="button" data-mover="-1" aria-label="Reseñas anteriores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="resenas__flecha" type="button" data-mover="1" aria-label="Reseñas siguientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <div class="resenas__pista aparece" tabindex="0" role="region" aria-label="Reseñas de clientes">
+        <ul class="resenas__lista">
+          <li class="resena">
+            <div class="resena__estrellas" role="img" aria-label="5 de 5 estrellas"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></div>
+            <p class="resena__texto">Un auténtico artista. Me ha hecho la web de nuestro negocio y el resultado ha superado todo lo que esperaba. Lo mejor es que no se limita a hacer lo que le pides: te asesora en todo, te propone ideas y te explica cada paso para que entiendas lo que estás haciendo. Es súper atento, siempre está disponible y se nota que le importa el proyecto como si fuera suyo. No podría estar más contento con el trabajo. ¡Lo recomiendo al 100%!</p>
+            <p class="resena__autor">Jarama Sounds</p>
+            <p class="resena__fecha"><time datetime="2026-12-03">Diciembre de 2026</time> · Google</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="resenas__pie centrado aparece">
+        <a class="boton boton--principal" href="https://g.page/r/CQdsY7766B8LEBM/review" target="_blank" rel="noopener">Deja tu reseña</a>
+        <p class="resenas__nota">Reseñas publicadas en Google. Las mostramos todas, tal y como se escribieron.</p>
       </div>
       <!-- RESENAS:FIN -->
 
