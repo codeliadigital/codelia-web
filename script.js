@@ -218,4 +218,53 @@
     });
   }
 
+  /* ----------------------------------------------------------------------
+     7. Reseñas: flechas del carrusel y «Leer más» en las largas
+     ---------------------------------------------------------------------- */
+  var pista = document.querySelector('.resenas__pista');
+  var flechas = document.querySelector('.resenas__flechas');
+
+  if (pista && flechas) {
+    var botones = flechas.querySelectorAll('[data-mover]');
+
+    var pintarFlechas = function () {
+      var tope = pista.scrollWidth - pista.clientWidth;
+      flechas.hidden = tope < 4;
+      botones[0].disabled = pista.scrollLeft < 4;
+      botones[1].disabled = pista.scrollLeft > tope - 4;
+    };
+
+    flechas.addEventListener('click', function (e) {
+      var flecha = e.target.closest('[data-mover]');
+      if (!flecha) { return; }
+      pista.scrollBy({
+        left: Number(flecha.getAttribute('data-mover')) * pista.clientWidth,
+        behavior: sinMovimiento ? 'auto' : 'smooth'
+      });
+    });
+    pista.addEventListener('scroll', pintarFlechas, { passive: true });
+    window.addEventListener('resize', pintarFlechas);
+
+    Array.prototype.forEach.call(pista.querySelectorAll('.resena__texto'), function (texto) {
+      texto.classList.add('esta-cortado');
+      if (texto.scrollHeight <= texto.clientHeight + 2) {
+        texto.classList.remove('esta-cortado');
+        return;
+      }
+      var mas = document.createElement('button');
+      mas.type = 'button';
+      mas.className = 'resena__mas';
+      mas.textContent = 'Leer más';
+      mas.setAttribute('aria-expanded', 'false');
+      mas.addEventListener('click', function () {
+        var cortado = texto.classList.toggle('esta-cortado');
+        mas.textContent = cortado ? 'Leer más' : 'Leer menos';
+        mas.setAttribute('aria-expanded', cortado ? 'false' : 'true');
+      });
+      texto.insertAdjacentElement('afterend', mas);
+    });
+
+    pintarFlechas();
+  }
+
 })();
